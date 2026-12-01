@@ -1,0 +1,15 @@
+[server]
+# Tamaño máximo de subida (MB) para la plantilla de carga masiva
+maxUploadSize = 5
+enableXsrfProtection = true
+
+[client]
+# No mostrar trazas internas al usuario final
+showErrorDetails = false
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#D3131A"

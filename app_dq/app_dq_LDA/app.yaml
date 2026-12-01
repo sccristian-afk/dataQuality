@@ -1,0 +1,35 @@
+command:
+  - "streamlit"
+  - "run"
+  - "app.py"
+
+env:
+  # --- Conexión a Lakebase --------------------------------------------------
+  # Mientras sea "false" la aplicación se ve completa, sin avisos, y las acciones
+  # que necesitan datos (guardar, aprobar, consultar) quedan inactivas o vacías.
+  - name: "DQ_LAKEBASE_ENABLED"
+    value: "false"
+  - name: "DQ_CATALOG"
+    value: ""
+  - name: "DQ_SCHEMA"
+    value: ""
+  - name: "DQ_VALIDATIONS_TABLE"
+    value: "dq_validations_catalog"
+  - name: "DQ_PROFILING_TABLE"
+    value: "dq_profiling_history"
+
+  # --- SQL Warehouse ------------------------------------------------------------
+  # Añadir un recurso "SQL warehouse" a la App con la clave "sql-warehouse"
+  # y descomentar estas líneas:
+  # - name: "DQ_WAREHOUSE_ID"
+  #   valueFrom: "sql-warehouse"
+
+  # --- Firma de plantillas Excel ----------------------------------------------
+  # Añadir un recurso "Secret" a la App con la clave "dq-template-secret"
+  # y descomentar estas líneas:
+  # - name: "DQ_TEMPLATE_SECRET"
+  #   valueFrom: "dq-template-secret"
+
+  # --- Sesión -------------------------------------------------------------------
+  - name: "DQ_SESSION_TIMEOUT_MIN"
+    value: "60"
